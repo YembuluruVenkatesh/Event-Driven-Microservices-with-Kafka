@@ -1,0 +1,20 @@
+
+
+docker-compose down -v
+docker system prune -a --volumes -f
+docker-compose up -d --build
+
+
+
+
+cd order-service
+mvn clean package -DskipTests
+cd ../inventory-service
+mvn clean package -DskipTests
+cd ../notification-service
+mvn clean package -DskipTests
+cd ..
+docker compose up --build
+
+
+ docker system prune -a --volumes -f   # removes old, broken images and volumes
